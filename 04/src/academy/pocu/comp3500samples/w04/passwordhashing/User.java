@@ -17,7 +17,7 @@ public final class User {
 
     private final UUID id = UUID.randomUUID();
     private String email;
-    private String paswordHash;
+    private String passwordHash;
 
     public User(final String email,
                 final String password) {
@@ -37,8 +37,8 @@ public final class User {
         this.email = email;
     }
 
-    public String getPaswordHash() {
-        return this.paswordHash;
+    public String getPasswordHash() {
+        return this.passwordHash;
     }
 
     public void setPassword(String password) {
@@ -67,7 +67,7 @@ public final class User {
                     SALT_LENGTH_IN_BYTES,
                     OUTPUT_KEY_LENGTH_IN_BYTES);
 
-            this.paswordHash = Base64.getEncoder()
+            this.passwordHash = Base64.getEncoder()
                     .encodeToString(outputBytes);
         } catch (NoSuchAlgorithmException e) {
             throw new RuntimeException(e);
@@ -78,7 +78,7 @@ public final class User {
 
     public boolean isValidPassword(String password) {
         byte[] outputBytes = Base64.getDecoder()
-                .decode(this.paswordHash);
+                .decode(this.passwordHash);
 
         byte[] salt = new byte[SALT_LENGTH_IN_BYTES];
         byte[] expectedHash = new byte[OUTPUT_KEY_LENGTH_IN_BYTES];

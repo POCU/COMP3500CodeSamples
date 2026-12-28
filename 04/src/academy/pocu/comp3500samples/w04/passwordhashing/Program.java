@@ -15,7 +15,7 @@ public class Program {
 
         System.out.println(
                 String.format("Password Hash: %s",
-                        user.getPaswordHash()));
+                        user.getPasswordHash()));
 
         boolean isValid = user.isValidPassword("wrong password!");
 
